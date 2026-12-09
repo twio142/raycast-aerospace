@@ -1,0 +1,57 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "aerospace",
+  "title": "AeroSpace",
+  "description": "Switch AeroSpace workspaces and windows",
+  "icon": "icon.png",
+  "author": "twio142",
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "workspaces",
+      "title": "Workspaces",
+      "description": "List non-empty AeroSpace workspaces and switch to one",
+      "mode": "view"
+    },
+    {
+      "name": "windows",
+      "title": "Windows",
+      "description": "List windows by workspace and focus, close or move them",
+      "mode": "view"
+    },
+    {
+      "name": "previous-workspace",
+      "title": "Previous Workspace",
+      "description": "Switch to the previous non-empty workspace on the focused monitor",
+      "mode": "no-view"
+    },
+    {
+      "name": "next-workspace",
+      "title": "Next Workspace",
+      "description": "Switch to the next non-empty workspace on the focused monitor",
+      "mode": "no-view"
+    },
+    {
+      "name": "next-or-new-workspace",
+      "title": "Next or New Workspace",
+      "description": "Switch to the next hidden non-empty workspace, or to the first empty one if none is hidden",
+      "mode": "no-view"
+    }
+  ],
+  "scripts": {
+    "build:bridge": "swiftc -O bridge/main.swift -o assets/aerospace-bridge",
+    "build": "npm run build:bridge && ray build -e dist",
+    "dev": "npm run build:bridge && ray develop"
+  },
+  "dependencies": {
+    "@raycast/api": "^1.x"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "19.0.10",
+    "typescript": "^5"
+  }
+}
