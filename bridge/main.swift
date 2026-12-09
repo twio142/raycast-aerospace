@@ -262,7 +262,7 @@ func data(workspace: String?) throws {
     let windows = try decode([Window].self, windowsJSON, from: "list-windows")
 
     let encoder = JSONEncoder()
-    encoder.outputFormatting = [.withoutEscapingSlashes]
+    encoder.outputFormatting = [.withoutEscapingSlashes, .sortedKeys]
     let out = try encoder.encode(DataOutput(focused: focused, workspaces: workspaces, windows: windows))
     FileHandle.standardOutput.write(out)
     FileHandle.standardOutput.write(Data("\n".utf8))
