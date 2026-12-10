@@ -3,6 +3,9 @@ import { switchWorkspace, useAeroData } from "../lib/bridge";
 import { workspaceKeywords, workspaceRows, workspaceSubtitle } from "../lib/model";
 import { WindowList } from "./WindowList";
 
+/** SF Symbol `rectangle.3.group`, rendered to a template PNG in assets/. */
+const workspaceIcon = "rectangle.3.group.png";
+
 /** Non-empty workspaces, used by the Workspaces command and pushed from the window list. */
 export function WorkspaceList() {
   const { data, error, isLoading, reload } = useAeroData();
@@ -27,7 +30,7 @@ export function WorkspaceList() {
           }
         />
       ) : (
-        !isLoading && rows.length === 0 && <List.EmptyView icon={Icon.AppWindowGrid2x2} title="No workspaces with windows" />
+        !isLoading && rows.length === 0 && <List.EmptyView icon={{ source: workspaceIcon, tintColor: Color.PrimaryText }} title="No workspaces with windows" />
       )}
       {rows.map((row) => (
         <List.Item
@@ -36,7 +39,7 @@ export function WorkspaceList() {
           title={row.name}
           subtitle={workspaceSubtitle(row)}
           accessories={[{ icon: Icon.Desktop, text: row.monitor }]}
-          icon={row.focused ? { source: Icon.AppWindowGrid2x2, tintColor: Color.Blue } : Icon.AppWindowGrid2x2}
+          icon={{ source: workspaceIcon, tintColor: row.focused ? Color.Blue : Color.PrimaryText }}
           keywords={workspaceKeywords(row)}
           actions={
             <ActionPanel>
